@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+*.log
+celerybeat-schedule
+*.swp
+.DS_Store

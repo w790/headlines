@@ -5,13 +5,6 @@ from src.core.logger import get_logger
 logger = get_logger(__name__)
 
 class BloombergParser(BaseParser):
-\
-\
-\
-\
-\
-\
-
     def __init__(self):
         super().__init__()
         self.url = "https://feeds.bloomberg.com/markets/news.rss"

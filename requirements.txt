@@ -1,0 +1,10 @@
+aiogram
+sqlalchemy[asyncio]
+asyncpg
+celery
+redis
+python-decouple
+httpx
+beautifulsoup4
+python-levenshtein
+alembic

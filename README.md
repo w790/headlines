@@ -39,7 +39,7 @@
 1. **Клонируйте репозиторий**:
    ```bash
    git clone <repository_url>
-   cd test_task_for_employment
+   cd headlines
    ```
 
 2. **Настройте переменные окружения**:
@@ -48,16 +48,20 @@
    cp .env.example .env
    ```
    Укажите ваш `TELEGRAM_BOT_TOKEN`.
+   
+   **Важно для Docker**: Если вы запускаете бота через Docker Compose, замените `localhost` на имена сервисов из `docker-compose.yml` (обычно это `db` для базы и `redis` для Celery).
+   ### Настройка базы данных в Docker
+   Обратите внимание на порты в `DATABASE_URL`:
+   *   **Внутри Docker-сети** (для работы бота): используйте порт `5432` (адрес `db:5432`).
+   *   **Снаружи (с хост-машины)**: если вы хотите подключиться к базе через сторонний клиент, используйте порт `5439` (адрес `localhost:5439`).
 
-3. **Запустите проект**:
+3. **Инициализируйте базу данных**:
+   Если вы используете **Alembic** (рекомендуется):
+   ```bash
+   docker-compose exec bot alembic upgrade head
+4. **Запустите проект**:
    ```bash
    docker-compose up -d --build
    ```
 
-## Тестирование
-
-Для запуска тестов (Pytest) внутри контейнера:
-```bash
-docker-compose run --rm tester
-```
 
